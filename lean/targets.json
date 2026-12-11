@@ -24,6 +24,30 @@
           "value": "这个问题考察所有正整数次幂的常数项模素数均为零的情形，从而补全模素数常数项序列的普通复现性分类。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero participates in the sequence and the zero classification. The pure-power condition begins at exponent one. The empty word permits any positive shift. Zero variables agree with the constant-polynomial case embedded in one variable.",
+        "correspondence": {
+          "conclusion": "The proposed classification holds exactly when the sequence of residues is identically zero from index zero. The biconditional requires both the recurrence implication and its converse.",
+          "correspondence": "Integer exponent vectors model Laurent monomials, coefficient extraction gives the constant term, and the cast to the residue ring implements reduction modulo the prime. The recurrence quantifiers follow the starting index, word length, later shift and offset in Definition Eighteen.",
+          "definitions": "The conventions on page three give integral Laurent polynomials and the coefficient at the zero exponent vector. Definition Eighteen on page eleven specifies a later occurrence of the same finite contiguous word.",
+          "hypotheses": "The modulus is prime, both polynomials have integer coefficients in the same finite set of variables, and the constant term of every positive pure power is divisible by the prime.",
+          "reviewer": "site-review-6Q4HEDfvPqEuDIoVFI7sm-REE4gBZ0LSSbD5_8H3Ioo",
+          "scope": "The question applies to any finite number of variables and arbitrary multipliers. Its one-variable example illustrates the hypothesis. The paper states this as an open question and gives the complementary branch in Proposition Nineteen.",
+          "source_statement": "Question Twenty on page twelve asks for the recurrence or non-recurrence of the constant terms of the powers times the multiplier when all positive pure powers have zero constant term modulo the prime."
+        },
+        "dependencies": "The frozen target uses Mathlib for the additive monoid algebra, coefficients, natural powers, divisibility and residue rings. The interpretation uses the notational conventions and Definition Eighteen of the primary paper.",
+        "domains": "The number of variables, prime parameter, sequence indices, word lengths, shifts and word offsets range over natural numbers, with shifts strictly positive. Exponents are integer vectors, coefficients are integers, and the sequence takes values in the ring of residues modulo the chosen prime.",
+        "evidence": {
+          "audit_sha256": "f18184ae1ba9490bae581c407fa0d4fbaad1715adbedf4d9b2ad336a9af06832",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31aa81fe5104e0e549e2712f553b08f4d1b9d513d9ff19733c085a0d59d09fc7"
+        },
+        "nonvacuity": "The zero base polynomial satisfies the positive-power hypothesis for every prime. Its zero multiplier gives a recurrent zero sequence, while the unit multiplier gives a sequence with a nonzero initial term followed by zeros.",
+        "preparer": "site-publication-77c72503ac2f32556a3f50a86a19d7cfbf517ab2",
+        "reviewer": "site-review-6Q4HEDfvPqEuDIoVFI7sm-REE4gBZ0LSSbD5_8H3Ioo",
+        "source_sha256": "ae2e17bfa94b706e5c05eef4e456cf840bea617c9b17c31f113539d91f95ec2a",
+        "target_digest": "c1619aa43cc83b8a03faad4feffd7e3e825e16cb284188300afe1939fac445a0"
+      },
       "source": {
         "authors": [
           "Nadav Kohen"
@@ -34,7 +58,7 @@
         "revision": "77c72503ac2f32556a3f50a86a19d7cfbf517ab2",
         "sha256": "ae2e17bfa94b706e5c05eef4e456cf840bea617c9b17c31f113539d91f95ec2a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1619aa43cc83b8a03faad4feffd7e3e825e16cb284188300afe1939fac445a0"
     }
   }

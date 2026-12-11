@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be an arbitrary prime and let $P$ and $Q$ be Laurent polynomials with integer coefficients in the same finite number of variables. Write $\\operatorname{ct}[R]$ for the coefficient of the monomial with all exponents zero.",
+      "id": "polynomial-domain",
+      "lean_fragment": "∀ (r p : ℕ), Nat.Prime p →\n    ∀ (P Q : AddMonoidAlgebra ℤ (Fin r → ℤ)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\operatorname{ct}[P^n]\\equiv 0\\pmod p$ for every integer $n>0$.",
+      "id": "positive-power-vanishing",
+      "lean_fragment": "(∀ n : ℕ, 0 < n → (p : ℤ) ∣ (P ^ n).coeff 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $b_n=\\operatorname{ct}[P^nQ]\\bmod p$ for every integer $n\\ge 0$.",
+      "id": "constant-term-sequence",
+      "lean_fragment": "let b : ℕ → ZMod p := fun n => ↑((P ^ n * Q).coeff 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here recurrence means that every occurrence of a finite contiguous word has another occurrence at a strictly later starting index. Explicitly, for every starting index $i\\ge 0$ and word length $\\ell\\ge 0$, there must be a shift $j>0$ such that\n$$b_{i+k}=b_{i+j+k}\\qquad\\text{for every }0\\le k<\\ell.$$",
+      "id": "ordinary-recurrence",
+      "lean_fragment": "∀ i length : ℕ, ∃ j : ℕ, 0 < j ∧\n        ∀ k : ℕ, k < length → b (i + k) = b (i + j + k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classify the sequences $(b_n)_{n\\ge 0}$ in the assumptions according to whether they are recurrent. The Lean target states the classification as the equivalence between recurrence and $b_n=0$ for every $n\\ge 0$.",
+      "id": "classification",
+      "lean_fragment": "(∀ i length : ℕ, ∃ j : ℕ, 0 < j ∧\n        ∀ k : ℕ, k < length → b (i + k) = b (i + j + k)) ↔\n        ∀ n : ℕ, b n = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77c72503ac2f32556a3f50a86a19d7cfbf517ab2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives a complete proposed criterion in the branch posed by Question Twenty. For every eligible base polynomial and multiplier, the sequence is recurrent exactly when every term is zero modulo the prime, including the term at index zero.",
+      "credit": "Nadav Kohen posed Question Twenty and defined recurrence in Definition Eighteen of the cited Journal of Integer Sequences article. He proved the complementary branch in Proposition Nineteen. The zero sequence criterion is the candidate answer formalized in this repository.",
+      "motivation": "Kohen asks how ordinary recurrence behaves when the constant terms of all positive powers of the base Laurent polynomial vanish modulo the prime. His preceding proposition establishes recurrence for every multiplier when some positive power has a nonzero constant term modulo that prime.",
+      "statement": "Classify the sequences $(b_n)_{n\\ge 0}$ in the assumptions according to whether they are recurrent. The Lean target states the classification as the equivalence between recurrence and $b_n=0$ for every $n\\ge 0$.\n\nHere recurrence means that every occurrence of a finite contiguous word has another occurrence at a strictly later starting index. Explicitly, for every starting index $i\\ge 0$ and word length $\\ell\\ge 0$, there must be a shift $j>0$ such that\n$$b_{i+k}=b_{i+j+k}\\qquad\\text{for every }0\\le k<\\ell.$$",
+      "title": "Kohen’s question on recurrence of constant-term sequences"
+    },
+    "zh": {
+      "contribution": "冻结命题给出问题二十所问情形的完整候选判据。对每组满足假设的基础多项式和乘子，序列具有复现性当且仅当模该素数后的每一项都为零，其中包括下标零处的项。",
+      "credit": "Nadav Kohen 在所引 Journal of Integer Sequences 论文中提出问题二十，在定义十八给出复现性的定义，并在命题十九证明互补情形。恒零序列判据是本题题仓形式化的候选答案。",
+      "motivation": "Kohen 询问基础 Laurent 多项式的所有正整数次幂的常数项模该素数均为零时，常数项序列的普通复现性如何判定。紧邻的命题已证明，只要有一个正整数次幂的常数项模该素数非零，任何乘子所得序列均会复现。",
+      "statement": "判定所给条件下哪些序列 $(b_n)_{n\\ge 0}$ 具有复现性。Lean 目标把完整判据写成一个等价命题。序列具有复现性，当且仅当对每个 $n\\ge 0$ 都有 $b_n=0$。\n\n所谓复现性，是指有限连续词的每次出现之后，都有一次起始下标严格更大的出现。具体而言，对每个起始下标 $i\\ge 0$ 和词长 $\\ell\\ge 0$，都存在位移 $j>0$，使得\n$$b_{i+k}=b_{i+j+k}\\qquad\\text{对所有 }0\\le k<\\ell\\text{ 成立。}$$",
+      "title": "Kohen 的常数项序列复现问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225044-EA88-KohenRecurrenceOfConstantTermSequences",
+  "review_scope": {
+    "boundary_cases": "Index zero participates in the sequence and the zero classification. The pure-power condition begins at exponent one. The empty word permits any positive shift. Zero variables agree with the constant-polynomial case embedded in one variable.",
+    "correspondence": {
+      "conclusion": "The proposed classification holds exactly when the sequence of residues is identically zero from index zero. The biconditional requires both the recurrence implication and its converse.",
+      "correspondence": "Integer exponent vectors model Laurent monomials, coefficient extraction gives the constant term, and the cast to the residue ring implements reduction modulo the prime. The recurrence quantifiers follow the starting index, word length, later shift and offset in Definition Eighteen.",
+      "definitions": "The conventions on page three give integral Laurent polynomials and the coefficient at the zero exponent vector. Definition Eighteen on page eleven specifies a later occurrence of the same finite contiguous word.",
+      "hypotheses": "The modulus is prime, both polynomials have integer coefficients in the same finite set of variables, and the constant term of every positive pure power is divisible by the prime.",
+      "reviewer": "site-review-6Q4HEDfvPqEuDIoVFI7sm-REE4gBZ0LSSbD5_8H3Ioo",
+      "scope": "The question applies to any finite number of variables and arbitrary multipliers. Its one-variable example illustrates the hypothesis. The paper states this as an open question and gives the complementary branch in Proposition Nineteen.",
+      "source_statement": "Question Twenty on page twelve asks for the recurrence or non-recurrence of the constant terms of the powers times the multiplier when all positive pure powers have zero constant term modulo the prime."
+    },
+    "dependencies": "The frozen target uses Mathlib for the additive monoid algebra, coefficients, natural powers, divisibility and residue rings. The interpretation uses the notational conventions and Definition Eighteen of the primary paper.",
+    "domains": "The number of variables, prime parameter, sequence indices, word lengths, shifts and word offsets range over natural numbers, with shifts strictly positive. Exponents are integer vectors, coefficients are integers, and the sequence takes values in the ring of residues modulo the chosen prime.",
+    "nonvacuity": "The zero base polynomial satisfies the positive-power hypothesis for every prime. Its zero multiplier gives a recurrent zero sequence, while the unit multiplier gives a sequence with a nonzero initial term followed by zeros.",
+    "preparer": "site-publication-77c72503ac2f32556a3f50a86a19d7cfbf517ab2",
+    "reviewer": "site-review-6Q4HEDfvPqEuDIoVFI7sm-REE4gBZ0LSSbD5_8H3Ioo",
+    "source_sha256": "ae2e17bfa94b706e5c05eef4e456cf840bea617c9b17c31f113539d91f95ec2a",
+    "target_digest": "c1619aa43cc83b8a03faad4feffd7e3e825e16cb284188300afe1939fac445a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nadav Kohen"
+    ],
+    "locator": "Section Four, Question Twenty, page twelve",
+    "path": "README.md",
+    "prior_credit": "Nadav Kohen posed the recurrence classification question in the cited article and proved recurrence in the complementary case in Proposition Nineteen.",
+    "revision": "77c72503ac2f32556a3f50a86a19d7cfbf517ab2",
+    "sha256": "ae2e17bfa94b706e5c05eef4e456cf840bea617c9b17c31f113539d91f95ec2a"
+  },
+  "source_digest": "ae2e17bfa94b706e5c05eef4e456cf840bea617c9b17c31f113539d91f95ec2a",
+  "sources": {
+    "README.md": {
+      "sha256": "ae2e17bfa94b706e5c05eef4e456cf840bea617c9b17c31f113539d91f95ec2a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r p : ℕ), Nat.Prime p →\n    ∀ (P Q : AddMonoidAlgebra ℤ (Fin r → ℤ)),\n      (∀ n : ℕ, 0 < n → (p : ℤ) ∣ (P ^ n).coeff 0) →\n      let b : ℕ → ZMod p := fun n => ↑((P ^ n * Q).coeff 0)\n      (∀ i length : ℕ, ∃ j : ℕ, 0 < j ∧\n        ∀ k : ℕ, k < length → b (i + k) = b (i + j + k)) ↔\n        ∀ n : ℕ, b n = 0\n",
+    "state": "preparing",
+    "target_digest": "c1619aa43cc83b8a03faad4feffd7e3e825e16cb284188300afe1939fac445a0"
+  },
+  "target_id": "proposition"
+}
