@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225044-EA88-KohenRecurrenceOfConstantTermSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify the sequences $(b_n)_{n\\ge 0}$ in the assumptions according to whether they are recurrent. The Lean target states the classification as the equivalence between recurrence and $b_n=0$ for every $n\\ge 0$.\n\nHere recurrence means that every occurrence of a finite contiguous word has another occurrence at a strictly later starting index. Explicitly, for every starting index $i\\ge 0$ and word length $\\ell\\ge 0$, there must be a shift $j>0$ such that\n$$b_{i+k}=b_{i+j+k}\\qquad\\text{for every }0\\le k<\\ell.$$",
+          "title": "Kohen’s question on recurrence of constant-term sequences",
+          "value": "The question completes the classification of ordinary recurrence for constant-term sequences modulo a prime by treating the case in which the constant terms of all positive powers vanish."
+        },
+        "zh": {
+          "statement": "判定所给条件下哪些序列 $(b_n)_{n\\ge 0}$ 具有复现性。Lean 目标把完整判据写成一个等价命题。序列具有复现性，当且仅当对每个 $n\\ge 0$ 都有 $b_n=0$。\n\n所谓复现性，是指有限连续词的每次出现之后，都有一次起始下标严格更大的出现。具体而言，对每个起始下标 $i\\ge 0$ 和词长 $\\ell\\ge 0$，都存在位移 $j>0$，使得\n$$b_{i+k}=b_{i+j+k}\\qquad\\text{对所有 }0\\le k<\\ell\\text{ 成立。}$$",
+          "title": "Kohen 的常数项序列复现问题",
+          "value": "这个问题考察所有正整数次幂的常数项模素数均为零的情形，从而补全模素数常数项序列的普通复现性分类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nadav Kohen"
+        ],
+        "locator": "Section Four, Question Twenty, page twelve",
+        "path": "README.md",
+        "prior_credit": "Nadav Kohen posed the recurrence classification question in the cited article and proved recurrence in the complementary case in Proposition Nineteen.",
+        "revision": "77c72503ac2f32556a3f50a86a19d7cfbf517ab2",
+        "sha256": "ae2e17bfa94b706e5c05eef4e456cf840bea617c9b17c31f113539d91f95ec2a"
+      },
+      "state": "preparing",
+      "target_digest": "c1619aa43cc83b8a03faad4feffd7e3e825e16cb284188300afe1939fac445a0"
+    }
+  }
 }
