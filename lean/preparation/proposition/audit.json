@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Integer vectors allow negative exponents. The zero-variable algebra yields constant polynomials, which embed as constants in the one-variable setting.",
+      "clause": "polynomial-domain",
+      "conclusion": "The shared exponent vector type lets the target take the zero vector coefficient of both the pure powers and the products with the multiplier.",
+      "definitions": "The additive monoid algebra is a finitely supported coefficient function on integer exponent vectors. Convolution adds those vectors as Laurent monomial multiplication requires.",
+      "dependencies": "Mathlib supplies the additive monoid algebra and its coefficient operations. The mathematical definitions are in the paper on page three.",
+      "hypotheses": "Primality is expressed by Nat.Prime, and the common integer coefficient ring and exponent type are fixed by the polynomial algebra.",
+      "nonvacuity": "Every prime and every variable count permit zero and unit polynomials as instances of the same exponent algebra.",
+      "quantifiers": "The number of variables and the prime are universally quantified, and the two polynomials range independently over the same algebra for that number of variables.",
+      "scope_and_credit": "The general variable count follows Kohen’s standing conventions on page three. His one-variable example on page twelve illustrates an instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparison with zero excludes exponent zero, whose pure-power constant term is the integer one.",
+      "clause": "positive-power-vanishing",
+      "conclusion": "The premise delimits the full class on which the recurrence criterion is asserted. Proposition Nineteen covers the branch with a nonzero constant term at some positive exponent.",
+      "definitions": "Taking the coefficient at the zero vector extracts the constant term, and integer divisibility by the chosen prime is equivalent to reducing to zero modulo that prime.",
+      "dependencies": "The interpretation uses natural powers, the coefficient map and divisibility in the integers, together with the prime assumption from the outer quantifier.",
+      "hypotheses": "The premise concerns only pure powers of the base polynomial for the prime already selected. The arbitrary multiplier plays no part in this premise.",
+      "nonvacuity": "A zero base polynomial meets the premise at every positive exponent, even though its zeroth power is the unit.",
+      "quantifiers": "The vanishing condition quantifies over every natural exponent and applies at each strictly positive exponent.",
+      "scope_and_credit": "This is the premise of Kohen’s Question Twenty on page twelve, read in the modulo-prime setting of Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the power is the unit, so the first term is the constant term of the multiplier reduced modulo the prime.",
+      "clause": "constant-term-sequence",
+      "conclusion": "At each index the formula supplies the residue sequence whose repeated words and vanishing are tested in the two sides of the equivalence.",
+      "definitions": "The definition multiplies the indicated power by the multiplier in the Laurent algebra, extracts the coefficient of the zero vector and casts the integer to the residue ring.",
+      "dependencies": "Mathlib multiplication and coefficient extraction model the Laurent operation, and the integer cast into ZMod implements the paper’s reduction.",
+      "hypotheses": "The sequence uses the same base, multiplier and prime as the outer statement. The positive pure-power hypothesis is in force for the later equivalence.",
+      "nonvacuity": "With a zero base and the unit multiplier the initial residue is one and all later residues are zero, so the hypothesis permits a sequence with a nonzero term.",
+      "quantifiers": "The sequence is defined at every natural index for each pair of polynomials and each prime of the outer statement.",
+      "scope_and_credit": "The sequence is the constant-term sequence of Kohen’s Proposition Nineteen and Question Twenty on pages eleven and twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word allows shift one because it contains no positions. A word of length one tests repetition of its single value, including at start zero.",
+      "clause": "ordinary-recurrence",
+      "conclusion": "The left side expresses existence of a later occurrence at a strictly larger starting index. Its quantifiers allow arbitrarily large gaps and overlapping occurrences.",
+      "definitions": "A finite contiguous word at a starting index lists the sequence values at consecutive offsets. Equality of every entry gives a second occurrence of that word.",
+      "dependencies": "Only natural addition, order, and equality in the sequence’s residue ring are required to express the word condition.",
+      "hypotheses": "The predicate applies to the residue sequence defined from the same pair of polynomials and prime. Its shift is chosen after fixing both the start and the length.",
+      "nonvacuity": "Shift one witnesses each word of a constant zero sequence. The initial nonzero singleton in a sequence followed entirely by zeros has no later occurrence.",
+      "quantifiers": "Each starting index and word length has a positive shift that works simultaneously for all natural offsets below that word length.",
+      "scope_and_credit": "This is Kohen’s ordinary recurrence from Definition Eighteen on page eleven. A uniform bound on return gaps belongs to the separate Definition One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vanishing includes the term at index zero. Empty words are covered in the recurrence direction with the same positive-shift convention.",
+      "clause": "classification",
+      "conclusion": "The forward direction deduces that every term is zero from recurrence. The converse says that an identically zero sequence is recurrent.",
+      "definitions": "The left side is the finite-word recurrence predicate, the right side is pointwise vanishing of the same residue sequence, and the connective is logical equivalence.",
+      "dependencies": "The statement combines the Laurent-polynomial residue sequence and the recurrence definition in a single proposition imported from Mathlib foundations.",
+      "hypotheses": "Both directions use the previously fixed prime and the positive pure-power vanishing premise. The scope includes all allowed multiplier polynomials.",
+      "nonvacuity": "The zero multiplier realizes the recurrent case. The zero base with unit multiplier realizes the nonrecurrent case through its isolated initial unit term.",
+      "quantifiers": "For every admissible prime and pair of polynomials, the recurrence predicate is equivalent to equality with the zero residue at every natural index.",
+      "scope_and_credit": "Kohen posed the classification as Question Twenty. The frozen biconditional records the proposed complete criterion for that question and is attributed as a candidate answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31aa81fe5104e0e549e2712f553b08f4d1b9d513d9ff19733c085a0d59d09fc7",
+  "repository": "lean4human/L4H-20261211-225044-EA88-KohenRecurrenceOfConstantTermSequences",
+  "reviewer_operation": "site-review-6Q4HEDfvPqEuDIoVFI7sm-REE4gBZ0LSSbD5_8H3Ioo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Kohen’s Question Twenty on page twelve asks for ordinary recurrence under the vanishing of the pure-power constant terms at every positive exponent modulo a prime. The conventions on page three specify common variables and integer coefficients, while Definition Eighteen on page eleven gives the exact later-word condition. The five anchors account for these domains, the premise, the residue sequence including index zero, the recurrence quantifiers, and both directions of the proposed zero-sequence criterion. The one-variable example illustrates the premise. Proposition Nineteen proves recurrence in the complementary branch, and Conjecture Thirteen concerns a separate finite cutoff.",
+  "source_digest": "ae2e17bfa94b706e5c05eef4e456cf840bea617c9b17c31f113539d91f95ec2a",
+  "target_id": "proposition"
+}
